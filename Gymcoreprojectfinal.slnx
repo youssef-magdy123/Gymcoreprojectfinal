@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Gymcoreprojectfinal/GymMangment.PL.csproj" />
+  <Project Path="GymMangment.BLL/GymMangment.BLL.csproj" />
+  <Project Path="GymMangment.DAL/GymMangment.DAL.csproj" />
+</Solution>
