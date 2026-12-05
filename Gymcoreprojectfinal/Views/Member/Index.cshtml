@@ -1,26 +1,38 @@
 ﻿@model IEnumerable<MemberViewModels>
+@{
+    ViewData["title"] = "create Member";
+    // ViewData["title"] = "Member index";
+}
 
 <div class="container">
     <main role="main" class="pb-3">
 
-        @*   Alert Messages *@
-        @* Show Success Message if Member is Created Successfully *@
-        @*   <div id="Alert" class="alert alert-success alert-dismissible fade show">
-            <i class="bi bi-check-circle-fill me-2"></i>
-            Member Created Successfully
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div> *@
-        @* Show Error Message if Member Failed To Create 
-        <div id="Alert" class="alert alert-danger alert-dismissible fade show">
-            <i class="bi bi-exclamation-triangle-fill me-2"></i>
-            Member Failed To Create
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div> *@
+        @* Alert Messages *@
 
+        @if (TempData["success message"] != null)
+        {
+            <div id="Alert" class="alert alert-success alert-dismissible fade show">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["success message"]
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        else if (TempData["error message"] != null)
+        {
+            <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["error message"]
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+      
 
         <div class="container">
             <header class="d-flex justify-content-end mt-5 mb-4 align-items-center">
-                <a asp-controller="Members" asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-3 py-3"> + Add Member </a>
+                <a asp-controller="Member" asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-3 py-3"> + Add Member </a>
             </header>
 
             @* Page Content*@
@@ -47,8 +59,8 @@
                             <tr>
                                 <td>
                                     <span class="avatar">
-                                        <img src="~/images/@member.photo" alt="Default Avatar" class="rounded-circle"
-                                        style="width: 40px; height: 40px;" />
+                                        <img src="@(string.IsNullOrEmpty(member.photo) ? Url.Content("~/images/Ellipse 7.jpg") : Url.Action("Picture", "Member", new { fileName = member.photo }))" alt="Member Avatar" class="rounded-circle"
+                                        style="width: 40px; height: 40px; object-fit: cover;" />
                                     </span>
                                 </td>
                                 <td><span>@member.Name</span></td>
@@ -66,7 +78,7 @@
                                         <ul class="dropdown-menu dropdown-menu-start"
                                         aria-labelledby="dropdownMenuButton-@member.Id">
                                             <li>
-                                                <a asp-controller="Members" asp-action="MemberDetails" asp-route-id="@member.Id"
+                                                <a asp-controller="Member" asp-action="MemberDetails" asp-route-id="@member.Id"
                                                 class="dropdown-item d-flex align-items-center gap-3">
                                                     <img src="~/images/info 1.jpg" alt="info icon"
                                                     style="width: 20px; height: 20px;" />
@@ -74,7 +86,7 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <a asp-controller="Members" asp-action="HealthRecordDetails" asp-route-id="@member.Id"
+                                                <a asp-controller="Member" asp-action="HealthRecordDetails" asp-route-id="@member.Id"
                                                 class="dropdown-item d-flex align-items-center gap-3">
                                                     <img src="~/images/info 1.jpg" alt="info icon"
                                                     style="width: 20px; height: 20px;" />
@@ -85,7 +97,7 @@
                                                 <hr class="dropdown-divider">
                                             </li>
                                             <li>
-                                                <a asp-controller="Members" asp-action="EditMember" asp-route-id="@member.Id"
+                                                <a asp-controller="Member" asp-action="EditMember" asp-route-id="@member.Id"
                                                 class="dropdown-item d-flex align-items-center gap-3">
                                                     <img src="~/images/edit.jpg" alt="edit icon"
                                                     style="width: 20px; height: 20px;" />
@@ -96,7 +108,7 @@
                                                 <hr class="dropdown-divider">
                                             </li>
                                             <li>
-                                                <a asp-controller="Members" asp-action="Delete" asp-route-id="@member.Id"
+                                                <a asp-controller="Member" asp-action="Delete" asp-route-id="@member.Id"
                                                 class="dropdown-item d-flex align-items-center gap-3 text-danger">
                                                     <img src="~/images/x-circle 1.jpg" alt="delete icon"
                                                     style="width: 20px; height: 20px;" />

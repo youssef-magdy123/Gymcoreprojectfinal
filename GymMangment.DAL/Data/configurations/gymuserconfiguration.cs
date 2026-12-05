@@ -27,7 +27,7 @@ namespace GymMangment.DAL.Data.configurations
             builder.ToTable(tb =>
             {
 
-                tb.HasCheckConstraint("emailcheck", "email LIKE '-%@-%.-%'");
+                tb.HasCheckConstraint("emailcheck", "[Email] LIKE '%_@_%._%'");
                 tb.HasCheckConstraint("phonecheck", "phone LIKE '010%' or phone LIKE '011%' or phone LIKE '012%' or phone LIKE '015%'");
             });
             builder.OwnsOne(u => u.Address, a =>

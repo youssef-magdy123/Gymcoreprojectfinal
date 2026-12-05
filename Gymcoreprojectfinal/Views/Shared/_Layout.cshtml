@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="~/css/style.css" />
 
-    <title>Power Fitness | Plans</title>
+    <title>Power Fitness | @ViewData["title"]</title>
 </head>
 <body>
     <header>
@@ -44,55 +44,65 @@
 
                     <ul class="navbar-nav m-auto mb-2 mb-lg-0 mt-3 mt-lg-0">
 
-                        <li class="nav-item">
-                            <a class="nav-link active px-3 py-2 mx-2 fw-bolder fs-5"
-                               href="/">Home</a>
-                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link active px-3 py-2 mx-2 fw-bolder fs-5"
+                                   asp-controller="Home"
+                                   asp-action="Index">Home</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
-                               href="#">Members</a>
-                        </li>
+                            @if (User.IsInRole("SuperAdmin") || User.IsInRole("superadmain"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
+                                       asp-controller="Member"
+                                       asp-action="Index">Members</a>
+                                </li>
+                            }
 
-                        <li class="nav-item">
-                            <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
-                               href="#">Trainers</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
+                                   asp-controller="Tranier"
+                                   asp-action="Index">Trainers</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
-                               href="#">Sessions</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
+                                   asp-controller="Session"
+                                   asp-action="Index">Sessions</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
-                               asp-controller="Plans"
-                               asp-action="Index">Plans</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
+                                   asp-controller="Plans"
+                                   asp-action="Index">Plans</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
-                               href="#">Memberships</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
+                                   href="#">Memberships</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
-                               href="#">Sessions Schedule</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3 py-2 mx-2 fw-bolder fs-5"
+                                   href="#">Sessions Schedule</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <form asp-controller="Account"
-                                  asp-action="Logout"
-                                  method="post"
-                                  class="d-inline">
+                            <li class="nav-item">
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post"
+                                      class="d-inline">
 
-                                <button type="submit"
-                                        class="btn btn-link nav-link px-3 py-2 mx-2 fw-bolder fs-5 text-black-alternative">
-                                    Logout
-                                </button>
+                                    <button type="submit"
+                                            class="btn btn-link nav-link px-3 py-2 mx-2 fw-bolder fs-5 text-black-alternative">
+                                        Logout
+                                    </button>
 
-                            </form>
-                        </li>
+                                </form>
+                            </li>
+                        }
 
                     </ul>
 
@@ -115,5 +125,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("validationScripts", required: false) 
 </body>
 </html>
