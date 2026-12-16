@@ -9,6 +9,8 @@ using GymMangment.DAL.Data.Models;
 
 namespace GymMangment.DAL.Data.configurations
 {
+        // Keep the established public configuration type name for compatibility.
+#pragma warning disable CS8981
         public class sessionconfiguration : IEntityTypeConfiguration<Session>
         {
             public void Configure(EntityTypeBuilder<Session> builder)
@@ -21,4 +23,5 @@ namespace GymMangment.DAL.Data.configurations
                     });
             }
         }
+#pragma warning restore CS8981
 }

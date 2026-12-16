@@ -19,10 +19,9 @@ namespace GymMangment.DAL.Repository
             _dbcontext = dbcontext;
             _dbset = _dbcontext.Set<Tentity>();
         }
-        public async Task<int> Addasync(Tentity entity, CancellationToken ct = default)
+        public void Add(Tentity entity)
         {
             _dbset.Add(entity);
-            return await _dbcontext.SaveChangesAsync(ct);
         }
 
         public Task<bool> AnyAsync(Expression<Func<Tentity, bool>> predicate, CancellationToken ct = default)
@@ -30,10 +29,14 @@ namespace GymMangment.DAL.Repository
             return _dbset.AsNoTracking().AnyAsync(predicate, ct);
         }
 
-        public async Task<int> deleteasync(Tentity entity, CancellationToken ct = default)
+        public Task<Tentity?> FirstOrDefaultAsync(Expression<Func<Tentity, bool>> predicate,CancellationToken ct = default)
+        {
+            return _dbset.AsNoTracking().FirstOrDefaultAsync(predicate, ct);
+        }
+
+        public void delete(Tentity entity)
         {
             _dbset.Remove(entity);
-            return await _dbcontext.SaveChangesAsync(ct);
         }
 
         public async Task<IEnumerable<Tentity>> GetAllAsync(bool tracking = false, CancellationToken ct = default)
@@ -42,15 +45,19 @@ namespace GymMangment.DAL.Repository
             return await query.ToListAsync(ct);
         }
 
-        public async Task<Tentity> GetbyidAsync(int id, CancellationToken ct = default)
+        public async Task<Tentity?> GetbyidAsync(int id, CancellationToken ct = default)
         {
-            return await _dbset.FindAsync(id, ct);
+            return await _dbset.FindAsync(new object?[] { id }, ct);
         }
 
-        public Task<int> updateasync(Tentity entity, CancellationToken ct = default)
+        public void update(Tentity entity)
         {
             _dbset.Update(entity);
-            return _dbcontext.SaveChangesAsync(ct);
+        }
+
+        public Task<Member> GetAllAsync(object id, CancellationToken ct)
+        {
+            throw new NotImplementedException();
         }
     }
 }
