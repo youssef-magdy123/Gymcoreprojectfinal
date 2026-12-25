@@ -1,0 +1,96 @@
+@model IEnumerable<TrainerviewModel>
+@{
+    ViewData["Title"] = "Trainers";
+}
+
+@if (TempData["success message"] != null)
+{
+    <div id="Alert" class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        @TempData["success message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["error message"] != null)
+{
+    <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        @TempData["error message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="container">
+    <header class="d-flex justify-content-between mt-5 mb-4 align-items-center">
+        <div>
+            <h2 class="text-primary-color mb-0">Our Trainers</h2>
+            <p class="text-muted">Professional fitness instructors</p>
+        </div>
+        <a asp-controller="Tranier" asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-4 py-3">
+            <i class="bi bi-plus-lg me-2"></i>Add Trainer
+        </a>
+    </header>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var trainer in Model)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0 plan-card">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="bg-primary-color text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                                     style="width: 50px; height: 50px;">
+                                    <i class="bi bi-person-badge fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1 fw-bold">@trainer.Name</h5>
+                                    <span class="badge bg-primary-color rounded-pill px-3 py-1">@trainer.Specialties</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4 text-muted small">
+                                <p class="mb-2 d-flex align-items-center gap-2">
+                                    <i class="bi bi-envelope"></i>
+                                    <span>@trainer.Email</span>
+                                </p>
+                                <p class="mb-0 d-flex align-items-center gap-2">
+                                    <i class="bi bi-telephone"></i>
+                                    <span>@trainer.Phone</span>
+                                </p>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-auto">
+                                <a asp-controller="Tranier" asp-action="Details" asp-route-id="@trainer.Id"
+                                   class="btn btn-outline-primary btn-sm rounded-pill flex-fill">
+                                    <i class="bi bi-eye me-1"></i>Details
+                                </a>
+                                <a asp-controller="Tranier" asp-action="Edit" asp-route-id="@trainer.Id"
+                                   class="btn btn-outline-warning btn-sm rounded-pill flex-fill">
+                                    <i class="bi bi-pencil me-1"></i>Edit
+                                </a>
+                                <a asp-controller="Tranier" asp-action="Delete" asp-route-id="@trainer.Id"
+                                   class="btn btn-outline-danger btn-sm rounded-pill flex-fill">
+                                    <i class="bi bi-trash me-1"></i>Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-person-workspace display-1 text-muted"></i>
+            <h4 class="mt-3 text-muted">No Trainers Available</h4>
+            <p class="text-muted">Add your first trainer to get started</p>
+        </div>
+    }
+</div>
+
+@section scripts {
+    <partial name="_AlterBoxScript" />
+}

@@ -1,8 +1,65 @@
-﻿@{
+﻿@model AnalyticsViewModel
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="row align-items-center mt-4 mb-5">
+    <div class="col-md-6 col-lg-7 col-12">
+        <div class="info mt-4">
+            <header class="text-black-alternative">
+                <h2 class="fw-bolder display-4 mb-3">
+                    Your body can <span class="text-primary-color">stand almost</span> anything
+                </h2>
+                <p class="mb-4 text-muted">
+                    It's your mind that needs convincing. Push past your limits, stay committed,
+                    and watch as your body transforms into a powerhouse of strength and resilience.
+                </p>
+            </header>
+
+            <div class="stats-bar mt-4">
+                <div class="row g-3">
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm text-center">
+                            <span class="fw-bolder fs-4 text-primary-color d-block mb-1">@Model.TotalMembers</span>
+                            <h6 class="fw-normal text-muted mb-0">Total Members</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm text-center">
+                            <span class="fw-bolder fs-4 text-success d-block mb-1">@Model.ActiveMembers</span>
+                            <h6 class="fw-normal text-muted mb-0">Active Members</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm text-center">
+                            <span class="fw-bolder fs-4 text-primary-color d-block mb-1">@Model.Trainers</span>
+                            <h6 class="fw-normal text-muted mb-0">Trainers</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm text-center">
+                            <span class="fw-bolder fs-4 text-primary d-block mb-1">@Model.UpcomingSessions</span>
+                            <h6 class="fw-normal text-muted mb-0">Upcoming Sessions</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm text-center">
+                            <span class="fw-bolder fs-4 text-success d-block mb-1">@Model.OngoingSessions</span>
+                            <h6 class="fw-normal text-muted mb-0">Ongoing Sessions</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded shadow-sm text-center">
+                            <span class="fw-bolder fs-4 text-secondary d-block mb-1">@Model.CompletedSessions</span>
+                            <h6 class="fw-normal text-muted mb-0">Completed Sessions</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-5 d-none d-md-block text-center">
+        <img src="~/images/Theo Vance.jpg" alt="Gym Core" class="img-fluid rounded-4 shadow" style="max-height: 420px; object-fit: cover;" />
+    </div>
 </div>

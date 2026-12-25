@@ -15,7 +15,7 @@ namespace GymMangment.DAL.Data.Models
         public Category category { get; set; } = default!;
         public int categoryId { get; set; }
 
-        public ICollection<Booking> bokking { get; set; } 
+        public ICollection<Booking> bokking { get; set; } = new List<Booking>();
 
     }
 }

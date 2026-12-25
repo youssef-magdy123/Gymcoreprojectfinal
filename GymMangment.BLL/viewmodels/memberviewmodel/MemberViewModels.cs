@@ -8,11 +8,12 @@ namespace GymMangment.BLL.viewmodels.memberviewmodel
     {
         public int Id { get; set; }
         public string? photo { get; set; }
-        public string Name { get; set; }
-        public string Email { get; set; }
-        public string Phonenumber { get; set; }
-        public string Address { get; set; }
-        public string Gender { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Phonenumber { get; set; } = string.Empty;
+        public string Address { get; set; } = string.Empty;
+        public string Gender { get; set; } = string.Empty;
+        public string DateOfBirth { get; set; } = string.Empty;
 
     }
 }

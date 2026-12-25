@@ -9,7 +9,7 @@ namespace GymMangment.DAL.Data.configurations
 {
     internal class Trainerconfiguration : Gymuserconfiguration<Trainer>
     {
-        public new void configure(EntityTypeBuilder<Trainer> builder)
+        public void configure(EntityTypeBuilder<Trainer> builder)
         {
             builder.Property(u => u.createdat)
                 .HasColumnName("hiredate")

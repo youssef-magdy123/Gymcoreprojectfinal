@@ -6,9 +6,9 @@ namespace GymMangment.DAL.Data.Models
 {
     public class Membership:baseEntity
     {
-        public Member member { get; set; } 
+        public Member member { get; set; } = null!;
         public int memberId { get; set; }
-        public Plan plan { get; set; }
+        public Plan plan { get; set; } = null!;
         public int planId { get; set; }
 
         //public DateTime startDate { get; set; }
