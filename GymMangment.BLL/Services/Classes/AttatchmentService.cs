@@ -7,7 +7,7 @@ namespace GymMangment.BLL.Services.Classes
 {
     public class AttatchmentService : IAttatchmentService
     {
-        private const long MaxFileSize = 5 * 1024 * 1024; // 5 MB
+        private const long MaxFileSize = 5 * 1024 * 1024;
         private static readonly string[] AllowedExtensions = [".jpg", ".jpeg", ".png"];
         private readonly ILogger<AttatchmentService> _logger;
         private readonly IWebHostEnvironment _webHostEnvironment;

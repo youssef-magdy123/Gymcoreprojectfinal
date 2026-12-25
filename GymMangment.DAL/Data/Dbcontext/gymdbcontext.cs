@@ -5,7 +5,6 @@ using System.Reflection;
 
 namespace GymMangment.DAL.Data.Dbcontext
 {
-    // Keep the established context name referenced by application startup and migrations.
 #pragma warning disable CS8981
     public class gymdbcontext : IdentityDbContext<ApplicationUser>
     {
