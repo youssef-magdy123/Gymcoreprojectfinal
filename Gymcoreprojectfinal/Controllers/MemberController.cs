@@ -5,54 +5,51 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GymMangment.PL.Controllers
 {
-    [Authorize(Roles = "SuperAdmin,superadmain")]
+    [Authorize(Roles = "SuperAdmin")]
     public class MemberController : Controller
     {
-        private readonly IMemberServices memberServices;
+        private readonly IMemberServices _memberServices;
         private readonly IAttatchmentService _attatchmentService;
 
         public MemberController(IMemberServices memberServices, IAttatchmentService attatchmentService)
         {
-            this.memberServices = memberServices;
-            this._attatchmentService = attatchmentService;
+            _memberServices = memberServices;
+            _attatchmentService = attatchmentService;
         }
+
         public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var members = await memberServices.GetAllMembersAsync(ct);
+            var members = await _memberServices.GetAllMembersAsync(ct);
             return View(members);
         }
-        #region create member
-        // get baseurl/member/create
+
         [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> createmember(
-        CreateMemberViewModel member,
-        CancellationToken ct)
-        { 
-            if(!ModelState.IsValid)
+        public async Task<IActionResult> createmember(CreateMemberViewModel member, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
             {
-                return View("create", member);
+                return View("Create", member);
             }
-            var result = await memberServices.CreateMemberAsync(member, ct);
+
+            var result = await _memberServices.CreateMemberAsync(member, ct);
             if (!result.success)
             {
                 var errorMessage = result.error ?? "Failed to create member.";
                 TempData["error message"] = errorMessage;
                 ModelState.AddModelError(string.Empty, errorMessage);
-                return View("create", member);
+                return View("Create", member);
             }
-            else
-            {
-                TempData["success message"] = "Member created successfully.";
-            }
+
+            TempData["success message"] = "Member created successfully.";
             return RedirectToAction(nameof(Index));
         }
-        #endregion
 
         [HttpGet]
         public async Task<IActionResult> Picture(string? fileName, CancellationToken ct)
@@ -70,7 +67,7 @@ namespace GymMangment.PL.Controllers
         [HttpGet]
         public async Task<IActionResult> MemberDetails(int id, CancellationToken ct)
         {
-            var member = await memberServices.GetMemberDetailsAsync(id, ct);
+            var member = await _memberServices.GetMemberDetailsAsync(id, ct);
             if (member == null)
             {
                 TempData["error message"] = "Member not found.";
@@ -79,9 +76,10 @@ namespace GymMangment.PL.Controllers
             return View(member);
         }
 
-        public IActionResult HealthRecordDetails(int id , CancellationToken ct)
+        [HttpGet]
+        public async Task<IActionResult> HealthRecordDetails(int id, CancellationToken ct)
         {
-            var result = memberServices.GetMemberRecordHealthAsync(id, ct).Result;
+            var result = await _memberServices.GetMemberRecordHealthAsync(id, ct);
             if (result == null)
             {
                 TempData["error message"] = "Health record not found for the specified member.";
@@ -90,11 +88,10 @@ namespace GymMangment.PL.Controllers
             return View(result);
         }
 
-        #region EditMember
         [HttpGet]
         public async Task<IActionResult> EditMember(int id, CancellationToken ct)
         {
-            var member = await memberServices.GetMembertoupdateAsync(id, ct);
+            var member = await _memberServices.GetMembertoupdateAsync(id, ct);
             if (member == null)
             {
                 TempData["error message"] = "Member not found.";
@@ -104,28 +101,30 @@ namespace GymMangment.PL.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> EditMember(int id,MemberToUpdateViewModel member, CancellationToken ct)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditMember(int id, MemberToUpdateViewModel member, CancellationToken ct)
         {
             if (!ModelState.IsValid)
             {
                 return View("EditMember", member);
             }
-            var result = await memberServices.UpdateMemberDetailsAsync(id, member, ct);
+
+            var result = await _memberServices.UpdateMemberDetailsAsync(id, member, ct);
             if (!result)
             {
                 TempData["error message"] = "Failed to update member.";
                 ModelState.AddModelError(string.Empty, "Failed to update member.");
                 return View("EditMember", member);
             }
+
             TempData["success message"] = "Member updated successfully.";
             return RedirectToAction(nameof(Index));
         }
-        #endregion
 
         [HttpGet]
         public async Task<IActionResult> Delete(int id, CancellationToken ct)
         {
-            var member = await memberServices.GetMemberByIdAsync(id, ct);
+            var member = await _memberServices.GetMemberByIdAsync(id, ct);
             if (member == null)
             {
                 TempData["error message"] = "Member not found.";
@@ -133,15 +132,18 @@ namespace GymMangment.PL.Controllers
             }
             return View(member);
         }
+
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct)
         {
-            var result = await memberServices.DeleteMemberAsync(id, ct);
+            var result = await _memberServices.DeleteMemberAsync(id, ct);
             if (!result)
             {
                 TempData["error message"] = "Failed to delete member.";
                 return RedirectToAction(nameof(Index));
             }
+
             TempData["success message"] = "Member deleted successfully.";
             return RedirectToAction(nameof(Index));
         }

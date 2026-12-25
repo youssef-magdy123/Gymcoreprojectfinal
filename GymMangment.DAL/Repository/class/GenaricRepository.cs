@@ -1,11 +1,7 @@
-﻿using GymMangment.DAL.Data.Models;
+﻿using GymMangment.DAL.Data.Dbcontext;
+using GymMangment.DAL.Data.Models;
 using GymMangment.DAL.Repository.interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;    
-using GymMangment.DAL.Data.Dbcontext;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
 namespace GymMangment.DAL.Repository
@@ -14,11 +10,13 @@ namespace GymMangment.DAL.Repository
     {
         private readonly gymdbcontext _dbcontext;
         private readonly DbSet<Tentity> _dbset;
-        public GenaricRepository(gymdbcontext dbcontext )
+
+        public GenaricRepository(gymdbcontext dbcontext)
         {
             _dbcontext = dbcontext;
             _dbset = _dbcontext.Set<Tentity>();
         }
+
         public void Add(Tentity entity)
         {
             _dbset.Add(entity);
@@ -29,7 +27,7 @@ namespace GymMangment.DAL.Repository
             return _dbset.AsNoTracking().AnyAsync(predicate, ct);
         }
 
-        public Task<Tentity?> FirstOrDefaultAsync(Expression<Func<Tentity, bool>> predicate,CancellationToken ct = default)
+        public Task<Tentity?> FirstOrDefaultAsync(Expression<Func<Tentity, bool>> predicate, CancellationToken ct = default)
         {
             return _dbset.AsNoTracking().FirstOrDefaultAsync(predicate, ct);
         }
@@ -40,7 +38,7 @@ namespace GymMangment.DAL.Repository
         }
 
         public async Task<IEnumerable<Tentity>> GetAllAsync(bool tracking = false, CancellationToken ct = default)
-        { 
+        {
             IQueryable<Tentity> query = tracking ? _dbset : _dbset.AsNoTracking();
             return await query.ToListAsync(ct);
         }
@@ -53,11 +51,6 @@ namespace GymMangment.DAL.Repository
         public void update(Tentity entity)
         {
             _dbset.Update(entity);
-        }
-
-        public Task<Member> GetAllAsync(object id, CancellationToken ct)
-        {
-            throw new NotImplementedException();
         }
     }
 }

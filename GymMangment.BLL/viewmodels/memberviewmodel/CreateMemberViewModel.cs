@@ -1,22 +1,20 @@
 ﻿using GymMangment.DAL.Data.Models.Enums;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace GymMangment.BLL.viewmodels.memberviewmodel
 {
-     public class CreateMemberViewModel
+    public class CreateMemberViewModel
     {
         [Required(ErrorMessage = "Name Is Required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
         public string Name { get; set; } = default!;
 
         [Required(ErrorMessage = "Email Is Required")]
         [EmailAddress(ErrorMessage = "Invalid email format")]
+        [StringLength(100, ErrorMessage = "Email must be 100 characters or less")]
         [DataType(DataType.EmailAddress)]
-
         public string Email { get; set; } = default!;
 
         [Required(ErrorMessage = "Profile photo is required")]
@@ -40,12 +38,12 @@ namespace GymMangment.BLL.viewmodels.memberviewmodel
         public int BuildingNumber { get; set; }
 
         [Required(ErrorMessage = "City Is Required")]
-        [StringLength(100, MinimumLength = 2, ErrorMessage = "City must be between 2 and 100 characters")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "City must be between 2 and 50 characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
         public string City { get; set; } = default!;
 
         [Required(ErrorMessage = "Street Is Required")]
-        [StringLength(150, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 150 characters")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 50 characters")]
         [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Street can only contain letters, numbers, and spaces")]
         public string Street { get; set; } = default!;
 

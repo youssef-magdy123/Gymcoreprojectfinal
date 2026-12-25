@@ -1,4 +1,4 @@
-using GymMangment.BLL.Common;
+﻿using GymMangment.BLL.Common;
 using GymMangment.BLL.viewmodels.memberviewmodel;
 
 namespace GymMangment.BLL.Services.interfaces
